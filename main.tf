@@ -18,10 +18,10 @@ module "vpc" {
   project_name = var.project_name
   environment  = var.environment
 
-  vpc_cidr             = var.vpc_cidr
-  availability_zones   = var.availability_zones
-  public_subnet_cidrs  = var.public_subnet_cidrs
-  app_subnet_cidrs     = var.app_subnet_cidrs
+  vpc_cidr              = var.vpc_cidr
+  availability_zones    = var.availability_zones
+  public_subnet_cidrs   = var.public_subnet_cidrs
+  app_subnet_cidrs      = var.app_subnet_cidrs
   database_subnet_cidrs = var.database_subnet_cidrs
 
   tags = local.common_tags
@@ -56,7 +56,7 @@ module "bastion" {
   project_name = var.project_name
   environment  = var.environment
 
-  subnet_id        = module.vpc.public_subnet_ids[0]
+  subnet_id         = module.vpc.public_subnet_ids[0]
   security_group_id = module.security.bastion_security_group_id
 
   instance_type       = var.bastion_instance_type
@@ -125,7 +125,7 @@ module "alb" {
   security_group_id = module.security.alb_security_group_id
   instance_ids      = module.compute.instance_ids
 
-  app_port         = 80
+  app_port          = 80
   health_check_path = "/"
 
   tags = local.common_tags

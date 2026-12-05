@@ -13,11 +13,11 @@ TOKEN=$(curl -sS -X PUT \
 
 # Retrieve instance details from the EC2 metadata service.
 INSTANCE_ID=$(curl -sS \
-  -H "X-aws-ec2-metadata-token: ${TOKEN}" \
+  -H "X-aws-ec2-metadata-token: $${TOKEN}" \
   "http://169.254.169.254/latest/meta-data/instance-id")
 
 AZ=$(curl -sS \
-  -H "X-aws-ec2-metadata-token: ${TOKEN}" \
+  -H "X-aws-ec2-metadata-token: $${TOKEN}" \
   "http://169.254.169.254/latest/meta-data/placement/availability-zone")
 
 HOSTNAME=$(hostname)
@@ -51,9 +51,9 @@ cat > /usr/share/nginx/html/index.html <<HTML
   <div class="container">
     <h1>${APP_NAME}</h1>
     <h2>Application Server is Running</h2>
-    <div class="info"><strong>Hostname:</strong> ${HOSTNAME}</div>
-    <div class="info"><strong>Instance ID:</strong> ${INSTANCE_ID}</div>
-    <div class="info"><strong>Availability Zone:</strong> ${AZ}</div>
+    <div class="info"><strong>Hostname:</strong> $${HOSTNAME}</div>
+    <div class="info"><strong>Instance ID:</strong> $${INSTANCE_ID}</div>
+    <div class="info"><strong>Availability Zone:</strong> $${AZ}</div>
   </div>
 </body>
 </html>

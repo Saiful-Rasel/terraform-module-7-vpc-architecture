@@ -31,7 +31,7 @@ resource "aws_db_instance" "postgres" {
   publicly_accessible = false
 
   # Cost-conscious lab configuration.
-  multi_az               = false
+  multi_az                = false
   backup_retention_period = 0
 
   # Make lab teardown straightforward.

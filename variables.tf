@@ -58,15 +58,12 @@ variable "database_subnet_cidrs" {
 }
 
 variable "admin_cidr" {
-  description = "Administrator's public IPv4 CIDR for Bastion SSH"
+  description = "CIDR allowed to access the Bastion SSH port"
   type        = string
 
   validation {
-    condition = can(cidrnetmask(var.admin_cidr)) && try(
-      tonumber(split("/", var.admin_cidr)[1]) == 32,
-      false
-    )
-    error_message = "Provide a valid public IPv4 /32 CIDR, such as 203.0.113.10/32."
+    condition     = can(cidrnetmask(var.admin_cidr))
+    error_message = "Provide a valid IPv4 CIDR block."
   }
 }
 

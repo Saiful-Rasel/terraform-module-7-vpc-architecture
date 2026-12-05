@@ -21,3 +21,4 @@ crash.log
 # Editor and OS
 .vscode/
 .DS_Store
+echo '*.secrets.tfvars' >> .gitignore
