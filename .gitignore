@@ -1,0 +1,23 @@
+# Terraform working directory
+**/.terraform/*
+
+# Terraform state
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Variable files containing secrets
+*.tfvars
+!*.tfvars.example
+
+# Private keys and credentials
+*.pem
+*.key
+*.tfkey
+.env
+.env.*
+
+# Editor and OS
+.vscode/
+.DS_Store
