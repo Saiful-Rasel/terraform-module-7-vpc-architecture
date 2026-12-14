@@ -614,3 +614,30 @@ git check-ignore environments/dev.secrets.tfvars
 **GitHub Repository:** Add your public repository URL here.
 
 This repository contains the Terraform bootstrap configuration, reusable infrastructure modules, environment configuration examples, documentation, and assignment screenshots.
+
+
+## Required Screenshots
+
+All screenshots are stored in the `screenshots/` directory.
+
+### 1. Terraform Plan Summary
+
+![Terraform Plan](screenshots/01-Terraform%20Plan%20Summary.png)
+
+### 2. Terraform Apply Complete
+
+![Terraform Apply](screenshots/02-Terraform%20Apply%20Complete.png)
+
+### 3. Bastion Host 
+![Bastion to Private SSH](screenshots/03-baston-host.png)
+
+### 4. Terraform Destroy Complete
+
+![Terraform Destroy](screenshots/06-terraform-destroy.png)
+
+
+
+### 5. Terraform state file aws s3
+
+![Terraform Destroy](screenshots/05-s3-state-lock.png)
+
